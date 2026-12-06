@@ -22,6 +22,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -41,7 +42,7 @@ export type Database = {
       pts_state: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           scoring_device: string | null
           scoring_heartbeat: string | null
@@ -50,9 +51,10 @@ export type Database = {
           updated_by: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           scoring_device?: string | null
           scoring_heartbeat?: string | null
@@ -63,7 +65,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           scoring_device?: string | null
           scoring_heartbeat?: string | null
@@ -81,6 +83,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -111,7 +114,7 @@ export type Database = {
         Args: { _device: string; _force?: boolean }
         Returns: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           scoring_device: string | null
           scoring_heartbeat: string | null
@@ -127,12 +130,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      pts_grant_self_admin: { Args: never; Returns: boolean }
+      pts_grant_self_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       pts_push_state: {
         Args: { _data: Json; _device: string; _expected_version: number }
         Returns: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           scoring_device: string | null
           scoring_heartbeat: string | null
