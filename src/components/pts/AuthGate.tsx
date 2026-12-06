@@ -16,9 +16,18 @@ const MODE_KEY = "pts-access-mode";
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const ready = useCloud((s) => s.ready);
   const role = useCloud((s) => s.role);
-  const [booting, setBooting] = useState(true);
+  const [booting, setBooting] = useState(() => {
+    const cloud = useCloud.getState();
+    return !cloud.ready || !cloud.role;
+  });
 
   useEffect(() => {
+    const session = useCloud.getState();
+    if (session.ready && session.role) {
+      setBooting(false);
+      return;
+    }
+
     let active = true;
     (async () => {
       const saved = window.localStorage.getItem(MODE_KEY);
