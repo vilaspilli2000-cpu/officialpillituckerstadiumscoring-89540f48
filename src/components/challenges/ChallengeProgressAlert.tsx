@@ -7,10 +7,8 @@ import {
 } from "@/components/challenges/ChallengeUnlockPopup";
 
 export default function ChallengeProgressAlert() {
-  const { current, challengePoints } = usePtsStore((s) => ({
-    current: s.current,
-    challengePoints: s.challengePoints ?? [],
-  }));
+  const current = usePtsStore((s) => s.current);
+  const challengePoints = usePtsStore((s) => s.challengePoints);
   const [popup, setPopup] = useState<{
     assignment: import("@/lib/pts/challengesEngine").ChallengeAssignment;
     matchLabel: string;
